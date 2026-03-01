@@ -1,0 +1,309 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/fonts/BricolageGrotesque.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Outfit";
+  src: url("/assets/fonts/Outfit.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+
+    /* Candy-lab dark theme */
+    --background: 0.14 0.025 280;
+    --foreground: 0.97 0.01 280;
+
+    --card: 0.18 0.03 280;
+    --card-foreground: 0.95 0.01 280;
+
+    --popover: 0.2 0.035 280;
+    --popover-foreground: 0.95 0.01 280;
+
+    --primary: 0.72 0.22 320;
+    --primary-foreground: 0.98 0 0;
+
+    --secondary: 0.22 0.04 280;
+    --secondary-foreground: 0.85 0.02 280;
+
+    --muted: 0.22 0.04 280;
+    --muted-foreground: 0.60 0.04 280;
+
+    --accent: 0.65 0.25 180;
+    --accent-foreground: 0.1 0.01 280;
+
+    --destructive: 0.65 0.22 25;
+    --destructive-foreground: 0.98 0 0;
+
+    --border: 0.30 0.04 280;
+    --input: 0.25 0.04 280;
+    --ring: 0.72 0.22 320;
+
+    --chart-1: 0.65 0.27 25;
+    --chart-2: 0.75 0.22 140;
+    --chart-3: 0.65 0.25 220;
+    --chart-4: 0.72 0.22 320;
+    --chart-5: 0.75 0.25 80;
+
+    --sidebar: 0.16 0.028 280;
+    --sidebar-foreground: 0.95 0.01 280;
+    --sidebar-primary: 0.72 0.22 320;
+    --sidebar-primary-foreground: 0.98 0 0;
+    --sidebar-accent: 0.22 0.04 280;
+    --sidebar-accent-foreground: 0.85 0.02 280;
+    --sidebar-border: 0.28 0.04 280;
+    --sidebar-ring: 0.72 0.22 320;
+
+    /* Game colour palette */
+    --color-red: #f64a4a;
+    --color-orange: #ff8c42;
+    --color-yellow: #ffd93d;
+    --color-green: #6bcb77;
+    --color-teal: #4ecdc4;
+    --color-blue: #4d96ff;
+    --color-purple: #c77dff;
+    --color-pink: #ff6eb4;
+
+/* Tube glass */
+  --tube-glass: oklch(1 0 0 / 0.07);
+  --tube-glass-border: oklch(1 0 0 / 0.28);
+  --tube-glass-shine: oklch(1 0 0 / 0.55);
+  --tube-glass-edge: oklch(1 0 0 / 0.12);
+  --tube-selected-glow: oklch(0.85 0.22 60 / 0.9);
+  --tube-rim-highlight: oklch(1 0 0 / 0.6);
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Outfit", sans-serif;
+    background: radial-gradient(ellipse at top, oklch(0.18 0.06 280) 0%, oklch(0.10 0.02 260) 60%, oklch(0.08 0.01 250) 100%);
+    min-height: 100dvh;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: "Bricolage Grotesque", sans-serif;
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: oklch(0.35 0.06 280);
+  border-radius: 9999px;
+}
+
+/* Game specific styles */
+.tube-container {
+  position: relative;
+  width: 58px;
+  background: linear-gradient(180deg,
+    oklch(1 0 0 / 0.10) 0%,
+    oklch(1 0 0 / 0.06) 40%,
+    oklch(1 0 0 / 0.04) 100%
+  );
+  border: 1.5px solid var(--tube-glass-border);
+  border-top: 2px solid var(--tube-rim-highlight);
+  border-radius: 8px 8px 36px 36px;
+  box-shadow:
+    inset 3px 0 12px oklch(1 0 0 / 0.06),
+    inset -3px 0 12px oklch(0 0 0 / 0.20),
+    inset 0 -4px 16px oklch(0 0 0 / 0.25),
+    0 6px 24px oklch(0 0 0 / 0.5),
+    0 2px 8px oklch(0 0 0 / 0.3);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+  backdrop-filter: blur(8px);
+}
+
+/* Primary left-edge glass shine */
+.tube-container::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 7px;
+  width: 9px;
+  bottom: 12px;
+  background: linear-gradient(90deg,
+    var(--tube-glass-shine) 0%,
+    oklch(1 0 0 / 0.15) 60%,
+    transparent 100%
+  );
+  border-radius: 6px 0 0 6px;
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* Right-edge shadow for depth */
+.tube-container::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 5px;
+  width: 8px;
+  bottom: 0;
+  background: linear-gradient(90deg, transparent 0%, oklch(0 0 0 / 0.18) 100%);
+  border-radius: 4px;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.tube-container.selected {
+  box-shadow:
+    inset 3px 0 12px oklch(1 0 0 / 0.06),
+    inset -3px 0 12px oklch(0 0 0 / 0.20),
+    inset 0 -4px 16px oklch(0 0 0 / 0.25),
+    0 0 0 2.5px oklch(0.92 0.20 75),
+    0 0 16px oklch(0.92 0.20 75 / 0.6),
+    0 0 40px oklch(0.92 0.20 75 / 0.3),
+    0 16px 40px oklch(0 0 0 / 0.5);
+  transform: translateY(-10px) scale(1.06);
+  border-color: oklch(0.92 0.20 75 / 0.6);
+}
+
+.tube-container:hover:not(.selected):not(.disabled) {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow:
+    inset 3px 0 12px oklch(1 0 0 / 0.06),
+    inset -3px 0 12px oklch(0 0 0 / 0.20),
+    inset 0 -4px 16px oklch(0 0 0 / 0.25),
+    0 12px 36px oklch(0 0 0 / 0.55),
+    0 0 0 1px oklch(1 0 0 / 0.20);
+}
+
+.tube-container.complete {
+  box-shadow:
+    inset 3px 0 12px oklch(1 0 0 / 0.06),
+    inset -3px 0 12px oklch(0 0 0 / 0.20),
+    0 0 0 2px oklch(0.78 0.2 140),
+    0 0 18px oklch(0.78 0.2 140 / 0.5),
+    0 0 36px oklch(0.78 0.2 140 / 0.2);
+  border-color: oklch(0.78 0.2 140 / 0.7);
+}
+
+.color-segment {
+  width: 100%;
+  transition: opacity 0.2s ease, filter 0.2s ease;
+  position: relative;
+  flex-shrink: 0;
+}
+
+/* Liquid gloss effect on colour segments */
+.color-segment::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 40%;
+  background: linear-gradient(180deg, oklch(1 0 0 / 0.28) 0%, transparent 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.color-segment::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg,
+    oklch(1 0 0 / 0.12) 0%,
+    transparent 45%,
+    oklch(0 0 0 / 0.15) 100%
+  );
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Difficulty badge colors */
+.badge-easy { background: oklch(0.65 0.22 160 / 0.25); color: oklch(0.75 0.22 160); border-color: oklch(0.65 0.22 160 / 0.4); }
+.badge-medium { background: oklch(0.72 0.22 80 / 0.25); color: oklch(0.82 0.22 80); border-color: oklch(0.72 0.22 80 / 0.4); }
+.badge-hard { background: oklch(0.65 0.22 40 / 0.25); color: oklch(0.75 0.22 40); border-color: oklch(0.65 0.22 40 / 0.4); }
+.badge-expert { background: oklch(0.65 0.22 320 / 0.25); color: oklch(0.75 0.22 320); border-color: oklch(0.65 0.22 320 / 0.4); }
+
+/* Star/particle decoration */
+.bg-stars {
+  background-image:
+    radial-gradient(circle, oklch(1 0 0 / 0.6) 1px, transparent 1px),
+    radial-gradient(circle, oklch(1 0 0 / 0.3) 1px, transparent 1px);
+  background-size: 60px 60px, 30px 30px;
+  background-position: 0 0, 15px 15px;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px oklch(0.88 0.18 75 / 0.4); }
+  50% { box-shadow: 0 0 40px oklch(0.88 0.18 75 / 0.7); }
+}
+
+@keyframes win-bounce {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+@keyframes segment-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-16px) scaleY(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scaleY(1);
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: translateY(-50%) scale(0.5);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(-50%) scale(1);
+  }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.animate-win-bounce {
+  animation: win-bounce 0.6s ease-in-out;
+}
+
+.animate-segment-drop {
+  animation: segment-drop 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animate-scale-in {
+  animation: scale-in 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
